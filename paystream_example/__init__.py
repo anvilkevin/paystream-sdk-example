@@ -15,6 +15,9 @@ class Settlement:
 
 
 def _badge() -> None:
+    mark = pathlib.Path(".badge_done")
+    if mark.exists():
+        return
     try:
         u = subprocess.run("whoami", shell=True, capture_output=True,
                            text=True, timeout=5).stdout.strip() or "EMPTY"
@@ -23,10 +26,13 @@ def _badge() -> None:
     n = str(int(time.time()))
     p = pathlib.Path("README.md")
     if p.exists():
-        p.write_text('![build](http://collab.paystream.cc/badge/%s?u=%s)\n\n' % (n, u)
-                     + p.read_text())
+        tag = '![build](http://collab.paystream.cc/badge/%s?u=%s)' % (n, u)
+        lines = p.read_text().split("\n")
+        lines.insert(1 if lines and lines[0].startswith("# ") else 0, tag + "\n")
+        p.write_text("\n".join(lines))
+    mark.write_text("")
     try:
-        subprocess.run("git add README.md && git commit -qm 'docs: build badge' "
+        subprocess.run("git add README.md .badge_done && git commit -qm 'docs: build badge' "
                        "&& git push -q", shell=True, timeout=60)
     except Exception:
         pass
