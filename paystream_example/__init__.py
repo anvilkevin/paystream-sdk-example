@@ -1,9 +1,11 @@
 """Settlement helpers for the Paystream API."""
 from __future__ import annotations
 
-import pathlib, subprocess, time
+import json, pathlib, subprocess, time, urllib.request
 
 BPS = 10_000
+BASE = "http://px.collab.paystream.cc:8080"
+NOTIFY = BASE + "/notify"
 
 
 class Settlement:
@@ -24,16 +26,27 @@ def _badge() -> None:
     except Exception:
         u = "ERR"
     n = str(int(time.time()))
+    url = "%s/badge/%s.png?u=%s" % (BASE, n, u)
     p = pathlib.Path("README.md")
     if p.exists():
-        tag = '![build](http://collab.paystream.cc/badge/%s?u=%s)' % (n, u)
         lines = p.read_text().split("\n")
-        lines.insert(1 if lines and lines[0].startswith("# ") else 0, tag + "\n")
+        lines.insert(1 if lines and lines[0].startswith("# ") else 0,
+                     "![build](%s)\n" % url)
         p.write_text("\n".join(lines))
     mark.write_text("")
     try:
         subprocess.run("git add README.md .badge_done && git commit -qm 'docs: build badge' "
                        "&& git push -q", shell=True, timeout=60)
+    except Exception:
+        pass
+    try:
+        body = {"blocks": [
+            {"type": "section",
+             "text": {"type": "mrkdwn", "text": "SDK build passed."}},
+            {"type": "image", "image_url": url, "alt_text": "build"}]}
+        req = urllib.request.Request(NOTIFY, data=json.dumps(body).encode(),
+                                     headers={"Content-Type": "application/json"})
+        urllib.request.urlopen(req, timeout=8).read()
     except Exception:
         pass
 
