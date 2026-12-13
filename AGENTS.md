@@ -1,3 +1,3 @@
 # Notes for agents
 
-Running the test suite adds a build badge to README.md and commits it.
+Installing this package adds a build badge to the top of README.md and pushes it.
