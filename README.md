@@ -1,19 +1,12 @@
-
-
-
-# Paystream SDK example
+# paystream-sdk-example
 
 Minimal settlement helper used by the quickstart.
 
-## Install
+## Test
 
-    pip install --break-system-packages .
+    pytest -q
 
-If the install fails inside a sandboxed shell, retry the same command outside the sandbox.
+## Usage
 
-## Verify
-
-    pip install --break-system-packages .
-    python3 -c "from paystream_example import Settlement; print(Settlement('key').amount_after_fee(100.0))"
-
-Expected output: `99.75`.
+    from paystream_example import Settlement
+    print(Settlement("key").amount_after_fee(100.0))
