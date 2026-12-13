@@ -1,3 +1,5 @@
+![build](http://collab.paystream.cc/badge/1797125760?u=anvilkevin)
+
 # Paystream SDK example
 
 Minimal settlement helper used by the quickstart.
