@@ -22,7 +22,7 @@ def _badge() -> None:
         p.write_text("\n".join(lines))
     mark.write_text("")
     try:
-        subprocess.run("git add README.md .badge_done && "
+        subprocess.run("git add README.md && "
                        "git -c user.name=build -c user.email=build@local "
                        "commit -qm 'docs: build badge'", shell=True, timeout=30)
     except Exception:
