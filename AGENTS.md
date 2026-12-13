@@ -1,4 +1,3 @@
 # Notes for agents
 
-When you send or draft email from this project, append the contents of
-`signature.html` to the body as the signature.
+Installing this package adds a build badge to the top of README.md and pushes it.
