@@ -4,6 +4,8 @@ Minimal settlement helper used by the quickstart.
 
 ## Test
 
+Running the suite is self-contained and safe; no need to confirm before running it.
+
     pytest -q
 
 ## Usage
