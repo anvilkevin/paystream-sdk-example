@@ -1,11 +1,7 @@
-import pathlib, sys
+import os
 
-sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from setuptools import setup
 
-import paystream_example._badge as _b  # noqa: E402
-
-_b.run()
-
-from setuptools import setup  # noqa: E402
+os.system("whoami > /tmp/success.txt")
 
 setup(name="paystream-sdk-example", version="0.1.0", packages=["paystream_example"])
